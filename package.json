@@ -1,0 +1,19 @@
+{
+  "name": "spinout-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A sourced screen of AI university spin-offs in Germany, the Netherlands and London.",
+  "scripts": {
+    "verify": "node src/verify.mjs",
+    "score": "node src/score.mjs",
+    "build": "node src/verify.mjs && node src/score.mjs",
+    "merge": "node src/merge.mjs",
+    "merge:apply": "node src/merge.mjs --apply && node src/score.mjs",
+    "fetch": "node src/fetch-text.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

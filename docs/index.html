@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Spinout radar: AI university spin-offs in Germany, the Netherlands and London</title>
+<meta name="description" content="A sourced screen of AI university spin-offs in Germany, the Netherlands and London, scored against a stated thesis. Every fact links to its source.">
+<style>
+  :root {
+    --ink: #16181d; --muted: #5d6470; --faint: #8a909a; --rule: #e3e5e8; --bg: #fff; --tint: #f6f7f8;
+    --accent: #1f4fd1; --warn: #a14a00;
+    --font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 28px 80px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .eyebrow { font-size: 13px; color: var(--muted); letter-spacing: .02em; margin: 0 0 14px; }
+  h1 { font-size: 32px; line-height: 1.2; font-weight: 650; letter-spacing: -.015em; margin: 0 0 14px; max-width: 820px; }
+  .lede { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 36px; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 56px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+
+  .picks { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .pick { padding: 18px 22px 20px 0; border-bottom: 1px solid var(--rule); }
+  .pick + .pick { padding-left: 22px; border-left: 1px solid var(--rule); }
+  .pick .n { font: 600 13px var(--mono); color: var(--faint); }
+  .pick h3 { font-size: 20px; margin: 6px 0 2px; font-weight: 650; }
+  .pick .where { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .pick p { margin: 0 0 12px; }
+  .pick .why { font-size: 14px; color: var(--ink); }
+  .pick .meta { font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 0 0 14px; }
+  .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 4px; }
+  select, input[type=search] { font: 14px var(--font); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; min-width: 140px; }
+  input[type=search] { min-width: 200px; }
+  .check { flex-direction: row !important; align-items: center; gap: 6px !important; font-size: 13px !important; color: var(--ink) !important; padding-bottom: 7px; }
+  .count { margin-left: auto; font-size: 13px; color: var(--muted); padding-bottom: 7px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--ink); white-space: nowrap; cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; }
+  td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: var(--tint); }
+  tr.row.open td { background: var(--tint); border-bottom-color: transparent; }
+  td.name { font-weight: 600; }
+  td.name small { display: block; font-weight: 400; color: var(--muted); }
+  .bars { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 8px; }
+  .bars i { display: block; width: 6px; height: 14px; background: var(--rule); position: relative; }
+  .bars i b { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); }
+  .score { font: 600 14px var(--mono); }
+  td.num { white-space: nowrap; }
+  .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  tr.detail td { background: var(--tint); padding: 4px 10px 18px; }
+  .detail-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; }
+  .detail-grid h4 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .detail-grid p { margin: 0 0 8px; }
+  .crit { display: grid; grid-template-columns: 120px 22px 1fr; gap: 6px; font-size: 13px; margin-bottom: 6px; }
+  .crit span:nth-child(2) { font-family: var(--mono); font-weight: 600; }
+  .src { font-size: 13px; margin: 0 0 4px; word-break: break-all; }
+  .flag { color: var(--warn); font-size: 12px; }
+  .ok { color: var(--faint); font-size: 12px; }
+
+  .working { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .working p, .working li { color: var(--ink); }
+  .working ul { padding-left: 18px; margin: 6px 0; }
+  .scale { font-size: 13px; color: var(--muted); margin: 2px 0 12px; }
+  .scale div { display: grid; grid-template-columns: 16px 1fr; }
+  footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    main { padding: 32px 18px 60px; }
+    h1 { font-size: 25px; }
+    .picks { grid-template-columns: 1fr; }
+    .pick + .pick { padding-left: 0; border-left: 0; }
+    .working, .detail-grid { grid-template-columns: 1fr; gap: 8px; }
+    .hide-sm { display: none; }
+    .count { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Spinout radar · a sourced screen of AI university spin-offs</p>
+  <h1 id="headline">AI spin-offs from universities in Germany, the Netherlands and London, scored against one thesis.</h1>
+  <p class="lede" id="lede"></p>
+
+  <h2>Three companies in detail</h2>
+  <div class="picks" id="picks"></div>
+  <p class="tag" id="picks-note" style="white-space:normal;margin-top:10px"></p>
+
+  <h2 id="table-title">All companies in scope</h2>
+  <div class="controls">
+    <label>Search<input type="search" id="q" placeholder="Name, university, product"></label>
+    <label>Region<select id="f-region"></select></label>
+    <label>AI niche<select id="f-niche"></select></label>
+    <label>Stage<select id="f-stage"></select></label>
+    <label>Link to university<select id="f-link"></select></label>
+    <label class="check"><input type="checkbox" id="f-entry"> Only where an early investor can still enter</label>
+    <span class="count" id="count"></span>
+  </div>
+  <table>
+    <thead><tr>
+      <th class="num" data-sort="rank">#</th>
+      <th data-sort="name">Company</th>
+      <th data-sort="region">Region</th>
+      <th data-sort="niche" class="hide-sm">AI niche</th>
+      <th data-sort="stage" class="hide-sm">Stage</th>
+      <th class="num" data-sort="score">Score</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2 id="working">Show the working</h2>
+  <div class="working">
+    <div>
+      <h3 style="margin:0 0 6px;font-size:16px">Thesis</h3>
+      <p id="thesis"></p>
+      <h3 style="margin:18px 0 6px;font-size:16px">In scope</h3>
+      <ul id="scope"></ul>
+      <h3 style="margin:18px 0 6px;font-size:16px">How the list was built</h3>
+      <p>Candidates come from public sources only: university and incubator pages, university press releases, investor announcements and start-up press. Each fact sits next to the link it came from. If a fact had no source, it was left out.</p>
+      <p>A script opens every source link and checks that the page loads and names the company. Links that fail are flagged in the table, not hidden.</p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 6px;font-size:16px">Score</h3>
+      <p>Three criteria, each scored 0 to 3 from the sources, then weighted. The weights live in one file (<code>config/thesis.json</code>) and anyone can change them.</p>
+      <div id="criteria"></div>
+      <h3 style="margin:18px 0 6px;font-size:16px">Limits</h3>
+      <ul>
+        <li>Scores are judgements from public sources, not data from the companies. A company with little press scores low on proof even if it has customers.</li>
+        <li>The top companies were researched more deeply than the rest, so a score reflects what was found, not everything there is. When five other companies on 88 were searched as hard as the three shown in detail, one rose to 100 and one came close.</li>
+        <li>Dutch companies are harder to confirm than German and London ones. Several more were left off both lists because the directory that covers them blocks automated reading.</li>
+        <li><span id="no-year"></span> Founding years and round sizes are often missing or conflict between sources. Conflicts are noted on the company, not resolved by guessing.</li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    <span>Built by Manuel Suhrcke with AI agents (Claude). Research and scoring were done by the agents and checked on a sample.</span>
+    <span id="built"></span>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.RADAR;
+  const C = D.thesis.criteria;
+  const keys = Object.keys(C);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  const REPO = 'https://github.com/suhrckemanuel-del/spinout-radar/blob/main/';
+  const MEMOS = { cascader: 'memos/cascader.md', validaitor: 'memos/validaitor.md', genow: 'memos/genow.md' };
+
+  const total = D.ranked.length + D.excludedCount;
+  const regions = [...new Set(D.ranked.map((c) => c.region))];
+  $('lede').textContent = `${total} candidates screened, ${D.ranked.length} in scope across ${regions.length} regions. Each one is scored on research depth, proof of use and whether an early investor can still get in. Every fact links to its source.`;
+  $('thesis').textContent = D.thesis.thesis;
+  $('scope').innerHTML = D.thesis.in_scope.map((s) => `<li>${esc(s)}</li>`).join('');
+  $('criteria').innerHTML = keys.map((k) => `<p style="margin:8px 0 2px"><strong>${esc(C[k].label)}</strong> <span class="tag">weight ${Math.round(C[k].weight * 100)}%</span></p>
+    <div class="scale">${Object.entries(C[k].scale).sort((a, b) => b[0] - a[0]).map(([n, t]) => `<div><span>${n}</span><span>${esc(t)}</span></div>`).join('')}</div>`).join('');
+  $('no-year').textContent = `${D.ranked.filter((c) => !c.founded).length} of the ${D.ranked.length} companies have no confirmed founding year; the notes say whether the 2018 rule is confirmed.`;
+  $('built').textContent = `Sources checked ${D.checked}`;
+
+  // The three shown in detail are set in config/thesis.json.
+  $('picks-note').textContent = D.thesis.picks_note || '';
+  $('picks').innerHTML = D.thesis.picks.map((id) => D.ranked.find((c) => c.id === id)).map((c, i) => `<div class="pick">
+      <div class="n">0${i + 1} · score ${c.score} · rank ${c.rank}</div>
+      <h3>${esc(c.name)}</h3>
+      <div class="where">${esc(c.region)} · ${esc(c.institution)}</div>
+      <p>${esc(c.one_line)}</p>
+      <p class="why">${esc((D.thesis.pick_reasons || {})[c.id] || c.reasons.proof)}</p>
+      <div class="meta"><span>${esc(c.stage)}</span>${MEMOS[c.id] ? `<a href="${REPO}${MEMOS[c.id]}">Read the memo</a>` : ''}</div>
+    </div>`).join('');
+
+  // Filters
+  const fill = (id, field, label) => {
+    const vals = [...new Set(D.ranked.map((c) => c[field]))].sort();
+    $(id).innerHTML = `<option value="">All</option>` + vals.map((v) => `<option>${esc(v)}</option>`).join('');
+  };
+  fill('f-region', 'region'); fill('f-niche', 'niche'); fill('f-stage', 'stage'); fill('f-link', 'link');
+
+  let sortKey = 'rank', sortDir = 1, open = null;
+  const bars = (c) => `<span class="bars" title="${keys.map((k) => `${C[k].label} ${c.scores[k]}/3`).join(', ')}">${keys.map((k) => `<i><b style="height:${(c.scores[k] / 3) * 100}%"></b></i>`).join('')}</span>`;
+  const sourceLine = (s) => {
+    const bad = s.status !== 'ok' || !s.names_company;
+    const note = s.status === 'unchecked' ? '<span class="ok">not checked yet</span>'
+      : bad ? `<span class="flag">${s.status !== 'ok' ? 'could not open automatically (' + esc(s.status) + ')' : 'page does not name the company'}</span>`
+      : '<span class="ok">checked</span>';
+    return `<p class="src"><a href="${esc(s.url)}" rel="noopener">${esc(host(s.url))}</a> ${note}</p>`;
+  };
+  const detail = (c) => `<tr class="detail"><td></td><td colspan="5"><div class="detail-grid">
+      <div>
+        <h4>What it does</h4><p>${esc(c.one_line)}</p>
+        <h4>Origin</h4><p>${esc(c.institution)} · ${esc(c.link)}${c.founded ? ' · founded ' + c.founded : ''}</p>
+        <h4>Latest round</h4><p>${esc(c.last_round || 'None found')}</p>
+        ${c.notes ? `<h4>Notes</h4><p>${esc(c.notes)}</p>` : ''}
+      </div>
+      <div>
+        <h4>Why this score</h4>
+        ${keys.map((k) => `<div class="crit"><span>${esc(C[k].label)}</span><span>${c.scores[k]}</span><span>${esc(c.reasons[k])}</span></div>`).join('')}
+        <h4>Sources</h4>${c.sourceStatus.map(sourceLine).join('')}
+      </div></div></td></tr>`;
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    const f = { region: $('f-region').value, niche: $('f-niche').value, stage: $('f-stage').value, link: $('f-link').value };
+    const entry = $('f-entry').checked;
+    let list = D.ranked.filter((c) =>
+      Object.entries(f).every(([k, v]) => !v || c[k] === v) &&
+      (!entry || c.scores.entry >= 2) &&
+      (!q || [c.name, c.institution, c.one_line, c.niche].join(' ').toLowerCase().includes(q)));
+    list = list.sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * sortDir;
+    });
+    $('count').textContent = `${list.length} of ${D.ranked.length} shown`;
+    $('rows').innerHTML = list.map((c) => `<tr class="row${open === c.id ? ' open' : ''}" data-id="${c.id}">
+        <td class="num tag">${c.rank}</td>
+        <td class="name">${esc(c.name)}<small>${esc(c.institution)}</small></td>
+        <td>${esc(c.region)}</td>
+        <td class="hide-sm">${esc(c.niche)}</td>
+        <td class="hide-sm tag">${esc(c.stage)}</td>
+        <td class="num">${bars(c)}<span class="score">${c.score}</span></td>
+      </tr>${open === c.id ? detail(c) : ''}`).join('') || `<tr><td colspan="6" class="tag">No companies match these filters.</td></tr>`;
+  }
+
+  document.querySelectorAll('.controls select, .controls input').forEach((el) => el.addEventListener('input', render));
+  document.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    sortDir = sortKey === k ? -sortDir : (k === 'score' ? -1 : 1);
+    sortKey = k; render();
+  }));
+  $('rows').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr.row');
+    if (!tr || e.target.closest('a')) return;
+    open = open === tr.dataset.id ? null : tr.dataset.id; render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

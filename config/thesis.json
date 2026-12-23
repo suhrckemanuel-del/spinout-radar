@@ -1,0 +1,52 @@
+{
+  "thesis": "AI spin-offs from research universities in Germany, the Netherlands and London that are still early enough for a seed or Series A investor, judged on how deep the research is and whether anyone outside the lab is paying attention, not on how much money they have raised.",
+  "in_scope": [
+    "AI is the core product, not a feature",
+    "Founded 2018 or later, or founding year unknown but first funding after 2020",
+    "Comes out of a university or public research institute in the region",
+    "Independent, not acquired, no later than Series A"
+  ],
+  "criteria": {
+    "research": {
+      "weight": 0.35,
+      "label": "Research depth",
+      "scale": {
+        "0": "No research link found",
+        "1": "Alumni, incubator or lab link only",
+        "2": "Formal spin-off, named by the university or the company",
+        "3": "Formal spin-off with a named lab, professor or paper"
+      }
+    },
+    "proof": {
+      "weight": 0.35,
+      "label": "Proof of use",
+      "scale": {
+        "0": "Nothing found",
+        "1": "Grant, award or programme only",
+        "2": "A named institutional investor led a round",
+        "3": "A strategic or corporate investor, or named customers"
+      }
+    },
+    "entry": {
+      "weight": 0.3,
+      "label": "Room to enter",
+      "scale": {
+        "0": "Priced past where seed and Series A investors can enter",
+        "1": "Seed of EUR 10M or more, or Series A",
+        "2": "No disclosed round",
+        "3": "Pre-seed or seed under about EUR 10M"
+      }
+    }
+  },
+  "picks": [
+    "cascader",
+    "validaitor",
+    "genow"
+  ],
+  "picks_note": "These three are a selection, not simply the top of the score, where several companies tie. Genow was compared with Octopath AI, which has a GBP 1M seed led by TwinPath Ventures and a GBP 500k Innovate UK grant, and with Stanhope AI, which has a USD 8M (about GBP 6M) seed led by Frontline Ventures.",
+  "pick_reasons": {
+    "cascader": "Topcon Healthcare, which co-founded the company, led its seed round, announced in September 2026; the amount is not disclosed.",
+    "validaitor": "KIT calls it its spin-off and has taken a stake; Bitdefender Voyager Ventures and EnBW New Ventures are among the other investors.",
+    "genow": "High-Tech Gruenderfonds led a EUR 1.65M seed round, with BMH and angel investors, announced in August 2025."
+  }
+}

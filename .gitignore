@@ -1,0 +1,16 @@
+node_modules/
+.env
+*.env
+.DS_Store
+HANDOFF.md
+# local backup, holds exclusion reasons that were not supported by their sources
+data/backup-before-r2/
+data/backup-before-r3/
+data/backup-before-r4/
+.playwright-mcp/
+# working files: raw research and internal review notes
+data/candidates/
+data/backup-*/
+data/excluded.json
+eval/
+src/compare.mjs
