@@ -60,7 +60,7 @@ npm run build      # check every source link, then score
 
 - Scores are judgements from public sources, not company data. A quiet company with real customers scores low on proof.
 - The top companies were researched more deeply than the rest, so a score reflects what was found, not everything there is. When five other companies on 88 were searched as hard as the three shown in detail, one rose to 100 and one came close.
-- Dutch companies are harder to confirm. Several more were left off both lists because the directory that covers them blocks automated reading.
+- Dutch companies are harder to confirm. Several more were left out of the screen altogether because the directory that covers them blocks automated reading.
 - 34 of the 119 companies have no confirmed founding year. For 32 of them the 2018 rule is therefore not confirmed; for the other two, sources disagree on the year but every year given is after 2018. The notes say which.
 - Three regions, 119 companies in scope. The top of the list is crowded: many companies share the same score, so the exact rank inside a tie means little. This is a screen, not a full market map.
 
